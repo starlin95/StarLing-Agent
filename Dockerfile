@@ -1,4 +1,4 @@
-# 万能AGENT Docker镜像
+# StarLing-Agent Docker镜像
 # 基于Python 3.10构建
 
 FROM python:3.10-slim

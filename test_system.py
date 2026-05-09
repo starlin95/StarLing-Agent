@@ -12,7 +12,7 @@ import os
 # 添加项目根目录到Python路径
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
-from core.agent.core_agent import UniversalAgent
+from core.agent.core_agent import StarLingAgent
 from core.evolution.evolution_engine import EvolutionEngine
 from interfaces.mcp.mcp_client import MCPClient
 
@@ -41,7 +41,7 @@ async def test_agent():
     }
 
     # 创建智能体
-    agent = UniversalAgent(config)
+    agent = StarLingAgent(config)
 
     # 测试查询
     response = await agent.process_query(

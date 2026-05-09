@@ -28,7 +28,7 @@ class AgentResponse:
     metadata: Dict[str, Any]
 
 
-class UniversalAgent:
+class StarLingAgent:
     """StarLing-Agent核心智能体，实现17步流程"""
 
     def __init__(self, config: Dict[str, Any]):

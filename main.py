@@ -53,13 +53,13 @@ def create_app() -> FastAPI:
     def get_agent():
         nonlocal agent
         if agent is None:
-            from core.agent.core_agent import UniversalAgent
+            from core.agent.core_agent import StarLingAgent
             config = {
                 'max_concurrent_tasks': 5,
                 'timeout': 30,
                 'tools': {'mcp': {'enabled': False}},
             }
-            agent = UniversalAgent(config)
+            agent = StarLingAgent(config)
         return agent
 
     def get_evolution():
