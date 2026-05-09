@@ -1,0 +1,139 @@
+# StarLing-Agent配置文件
+
+# 基础配置
+app:
+  name: "StarLing-Agent"
+  version: "1.0.0"
+  debug: true
+  log_level: "INFO"
+
+# 模型配置
+llm:
+  provider: "anthropic"  # anthropic, openai, local
+  model: "claude-3-opus-20240229"
+  api_key: "${ANTHROPIC_API_KEY}"
+  max_tokens: 4096
+  temperature: 0.7
+  timeout: 30
+
+# 记忆配置
+memory:
+  global:
+    provider: "neo4j"
+    uri: "bolt://localhost:7687"
+    username: "neo4j"
+    password: "${NEO4J_PASSWORD}"
+    embedding_model: "text-embedding-3-small"
+
+  session:
+    provider: "redis"
+    host: "localhost"
+    port: 6379
+    password: "${REDIS_PASSWORD}"
+    ttl: 3600  # 1小时
+
+  reincarnation:
+    provider: "postgresql"
+    host: "localhost"
+    port: 5432
+    database: "starling_agent"
+    username: "postgres"
+    password: "${POSTGRES_PASSWORD}"
+
+# 策略配置
+strategies:
+  tech:
+    enabled: true
+    experts:
+      - "system_architect"
+      - "tech_lead"
+      - "dev_ops"
+    max_depth: 3  # 任务分解深度
+
+  marketing:
+    enabled: true
+    experts:
+      - "market_analyst"
+      - "brand_strategist"
+      - "content_creator"
+    max_depth: 3
+
+# 执行配置
+execution:
+  planner:
+    max_tasks: 50
+    timeout_per_task: 300  # 5分钟
+
+  tools:
+    mcp:
+      enabled: true
+      endpoint: "http://localhost:8080"
+      timeout: 60
+
+    custom:
+      - name: "code_generator"
+        path: "./tools/code_generator.py"
+      - name: "market_analyzer"
+        path: "./tools/market_analyzer.py"
+
+# 接口配置
+interfaces:
+  ui:
+    port: 8000
+    host: "0.0.0.0"
+    cors_origins: ["*"]
+
+  mcp:
+    port: 8080
+    host: "0.0.0.0"
+
+  external:
+    rate_limit: 100  # 每分钟请求数
+    timeout: 30
+
+# 进化配置
+evolution:
+  learning_rate: 0.01
+  feedback_weight: 0.3
+  performance_threshold: 0.8
+  auto_optimize: true
+
+  metrics:
+    - "response_time"
+    - "user_satisfaction"
+    - "task_completion_rate"
+    - "tool_success_rate"
+
+# 安全配置
+security:
+  encryption:
+    algorithm: "AES-256"
+    key: "${ENCRYPTION_KEY}"
+
+  authentication:
+    enabled: true
+    jwt_secret: "${JWT_SECRET}"
+    token_expiry: 3600  # 1小时
+
+  audit:
+    enabled: true
+    log_file: "./logs/audit.log"
+    retention_days: 90
+
+# 日志配置
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "./logs/starling_agent.log"
+  max_size: "100MB"
+  backup_count: 5
+
+# 监控配置
+monitoring:
+  enabled: true
+  metrics_port: 9090
+  health_check_interval: 30  # 秒
+  alert_thresholds:
+    response_time: 5.0  # 秒
+    error_rate: 0.05  # 5%
+    memory_usage: 0.8  # 80%
